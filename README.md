@@ -55,6 +55,7 @@ claude plugin install nextcloud@nord-skills        # Nextcloud: файлы + Col
 claude plugin install openwrt-routing@nord-skills  # OpenWrt (AmneziaWG, Podkop, zapret)
 claude plugin install telegram-formatting@nord-skills  # Telegram Rich Markdown/HTML
 claude plugin install pr-lens-diagrams@nord-skills     # PR Lens animated diagrams
+claude plugin install plain-tech-text@nord-skills      # Однозначный текст: УТР + STE
 
 # Внутри интерактивной сессии Claude Code:
 /plugin marketplace add nordz0r/skills
@@ -254,6 +255,7 @@ SDK, proxy/gateway, провайдеры, роутинг, virtual keys, MCP/A2A 
 Используй agency-devops-automator и собери CI/CD для k3s с rollback.
 Используй agency-technical-writer и перепиши устаревший runbook.
 Используй telegram-formatting для Rich Markdown ответа в Telegram.
+Используй plain-tech-text и перепиши описание инструмента для агента по УТР.
 ```
 
 #### 2. Автоподбор по смыслу

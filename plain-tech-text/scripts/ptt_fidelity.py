@@ -29,7 +29,9 @@ VERSION = "1.1.0"
 FENCE_BLOCK = re.compile(r"^[ \t>]*(`{3,}|~{3,})[^\n]*\n(.*?)^[ \t>]*\1[ \t]*$", re.MULTILINE | re.DOTALL)
 CODE_SPAN = re.compile(r"(`+)([^`\n]|[^`\n].*?[^`\n])\1")
 URL = re.compile(r"https?://[^\s)>\]»\"']+")
-PATH = re.compile(r"(?<![\w/.-])(?:~|\.{1,2})?/[\w.-]+(?:/[\w.-]+)*|(?<![\w/.-])[\w.-]+(?:/[\w.-]+)+")
+# A path starts with /, ~/ or ./, or ends with a file extension: «имя/маска» and «ml-02/04» are prose.
+PATH = re.compile(r"(?<![\w/.-])(?:~|\.{1,2})?/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*"
+                  r"|(?<![\w/.-])[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*/[A-Za-z0-9_-]+\.[A-Za-z0-9]{1,6}\b")
 FLAG = re.compile(r"(?<![\w-])--?[A-Za-z][\w-]*")
 IDENT = re.compile(
     r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b"        # ENV_VAR

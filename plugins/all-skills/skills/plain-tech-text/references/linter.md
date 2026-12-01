@@ -21,7 +21,7 @@ python3 scripts/ptt_lint.py [paths ...] [options]
 | `--baseline N` | 0 | Pass while findings at `--fail-on` level are N or fewer. Use it to compare versions |
 | `--min-severity` | `info` | Hide lower findings in the output |
 | `--disable RULES` | — | Comma-separated rule ids to drop. Repeat the option for more ids |
-| `--list-rules` | — | Print rule ids, severities and genres |
+| `--list-rules` | — | Show the rule ids, severities and genres |
 | `--selftest` | — | Run `scripts/tests` |
 
 Exit codes: `0` pass, `1` findings at `--fail-on` level exceed `--baseline`, `2` usage error, unreadable input or a glossary that does not load.
@@ -62,6 +62,13 @@ The summary and the JSON `files[].skipped` field name each file that a `disable-
 | STR030 singular imperative | Fixed word list | Also a first word with a singular imperative parse, except function words («При») |
 | STR031 several commands | `-йте/-ите/-ьте` endings | Imperative parses only («лимите» drops) |
 
+Clause scope, in both modes:
+
+- STR012 is a `warning` only in a sentence with a command (imperative or an infinitive at the start). In a description it is `info`: 8.2.3.13 is about instructions.
+- STR010 is a `warning` only for a participle set off by a comma (a participial phrase). A lone participle before its noun is `info`.
+- A single word inside «», "" or “” is a label or a citation and gives no finding: «Открыт» is a Jira status.
+- With morphology, STR012 skips reflexive verbs that are not passive («ломается», «становится»), and STR020 counts nouns only between punctuation marks: «создание, изменение, удаление» is a list, not a chain.
+
 In both modes STR031 skips a verb right after «как», «когда», «если», «пока», «чтобы», «вы» or «что»: «после того, как отключите» is a subordinate clause, not a second command.
 
 ## ptt_fidelity.py
@@ -84,7 +91,7 @@ python3 scripts/ptt_fidelity.py original.md rewrite.md [--json] [--strict]
 
 List numbering («1.», «2.») is structure and does not count as a quantity. Negation placement is compared only when both texts have the same number of sentences. Otherwise the output has a `note` line.
 
-Result: `FAIL` if any error, `PASS WITH WARNINGS` if any warning, else `PASS`. Exit codes: `0` pass (with or without warnings), `1` fail or any warning with `--strict`, `2` unreadable input. JSON output has `result`, `issues` and `notes`.
+Result: `FAIL` if any error, `PASS WITH WARNINGS` if any warning, else `PASS`. Exit codes: `0` for `PASS` and `PASS WITH WARNINGS`, `1` for `FAIL` (with `--strict` also for `PASS WITH WARNINGS`), `2` for unreadable input. JSON output has `result`, `issues` and `notes`.
 
 Expected warnings for correct УТР rewrites:
 
@@ -103,4 +110,4 @@ Read each warning and check the sentence. Do not dismiss a warning only because 
 
 ## Vendor engines
 
-`scripts/vendor/` keeps the upstream files unchanged. The file `ste-lint.py` has the name `ste_lint.py` here, so that Python can import it. Upstream commits and licenses are in `scripts/vendor/README.md`.
+`scripts/vendor/` keeps the upstream linter code unchanged. `ste_lint.py` is the upstream `ste-lint.py` without its self-test, so that NVIDIA SkillEvaluator can scan the skill. `scripts/vendor/README.md` lists the upstream commits, the changes and the update steps.

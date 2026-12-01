@@ -86,6 +86,21 @@ RU_COLLOQUIAL_HEDGES = {"вроде бы", "по идее"}
 FUNCTION_POS = {"PREP", "CONJ", "PRCL", "NPRO", "ADVB", "INTJ", "PRED", "NUMR", "COMP"}
 # «как отключите», «если найдёте»: a verb right after these words is a subordinate
 # clause in the future tense, not a second command.
+# Reflexive verbs that are not passive: the subject acts on itself or nothing.
+MIDDLE_VOICE = {
+    "начинается", "начинаются", "заканчивается", "заканчиваются", "кончается",
+    "появляется", "появляются", "становится", "становятся", "остаётся", "остается",
+    "останется", "остаются", "ругается", "ломается", "ломаются", "меняется", "меняются",
+    "относится", "относятся", "получается", "оказывается", "является", "являются",
+    "требуется", "требуются", "поднимается", "опускается", "двигается", "движется",
+    "разъезжаются", "совпадается", "сохраняется", "держится", "стремится", "пытается",
+}
+CHUNK_BREAK = re.compile(r"[,;:()«»\"“”—–]|\s-\s|\*\*")
+# A sentence is an instruction when it has a command: an imperative or an infinitive at the start.
+# Vendor pattern plus reflexive plurals: «убедитесь», «вернитесь».
+IMPERATIVE_PL = re.compile(r"[а-яё]{3,}(?:йте|ите|ьте)(?:сь)?", re.IGNORECASE)
+QUOTED = re.compile(r"«([^»]{1,80})»|\"([^\"]{1,80})\"|“([^”]{1,80})”")
+INFINITIVE_START = re.compile(r"^\W*[а-яё]+(?:ть|ться|ти|тись|чь)\b", re.IGNORECASE)
 SUBORDINATE = {"как", "когда", "если", "пока", "чтобы", "вы", "что", "который", "которые"}
 HEDGE_NOTE = "Hedges are kept: no finding asks to remove uncertainty."
 
@@ -183,12 +198,28 @@ class Morph:
             return False
         return any(p.tag.mood == "impr" and p.tag.number == number for p in parses)
 
-    def longest_noun_run(self, text: str) -> int:
-        best = run = 0
-        for word in RU_WORD.findall(text):
-            run = run + 1 if self.pos(word) == "NOUN" else 0
-            best = max(best, run)
-        return best
+    def noun_runs(self, sentence: str) -> List[str]:
+        """Runs of 3+ nouns that no punctuation mark interrupts."""
+        runs = []
+        for chunk in CHUNK_BREAK.split(sentence):
+            run: List[str] = []
+            for word in RU_WORD.findall(chunk) + [""]:
+                if word and self.pos(word) == "NOUN":
+                    run.append(word)
+                    continue
+                if len(run) >= 3:
+                    runs.append(" ".join(run))
+                run = []
+        return runs
+
+    def reflexive_passive(self, word: str) -> bool:
+        """«удаляется» can be passive; «заканчивается», «становится» cannot."""
+        low = word.lower()
+        if low in MIDDLE_VOICE:
+            return False
+        base = re.sub(r"(?:ся|сь)$", "", low)
+        tag = self.parses(base)[0].tag
+        return tag.POS == "VERB" and tag.transitivity == "tran"
 
 
 def load_morph(choice: str) -> Tuple[Optional[Morph], str]:
@@ -242,14 +273,47 @@ class RuLinter(utr_lint.Linter):
             if self.morph is not None:
                 is_command = self.morph.any_imperative(word, "plur")
             else:
-                is_command = bool(utr_lint.IMPERATIVE_PL.fullmatch(word.lower())) and \
+                is_command = bool(IMPERATIVE_PL.fullmatch(word.lower())) and \
                     word.lower() not in utr_lint.IMPERATIVE_PL_STOP
             previous = {w.lower() for w in words[max(0, index - 2):index]}
             if is_command and not previous & SUBORDINATE:
                 out.append(word)
         return out
 
+    def _is_instruction(self, sentence: str) -> bool:
+        if INFINITIVE_START.match(sentence) or self._commands(sentence):
+            return True
+        words = RU_WORD.findall(sentence)
+        if not words:
+            return False
+        if self.morph is not None:
+            return self.morph.any_imperative(words[0], "sing")
+        return words[0].lower() in utr_lint.IMPERATIVE_SG
+
     def _keep(self, finding, sentence: str) -> bool:
+        if not self._scope(finding, sentence):
+            return False
+        return self._confirm(finding, sentence)
+
+    def _scope(self, finding, sentence: str) -> bool:
+        """Apply the scope of the ГОСТ clause before morphology checks."""
+        fragment = finding.fragment.strip()
+        if fragment and " " not in fragment and any(
+                fragment in "".join(groups) for groups in QUOTED.findall(sentence)):
+            # A quoted word is a label or a citation: «Открыт» is a Jira status.
+            return False
+        if finding.rule == "STR012" and finding.severity == "warning" and not self._is_instruction(sentence):
+            # 8.2.3.13 is about instructions. In a description the passive is advice.
+            finding.severity = "info"
+        if finding.rule == "STR010" and finding.severity == "warning":
+            # 8.2.3.11 targets participial phrases. A participle set off by a comma
+            # starts one; a lone participle before its noun is an adjective in use.
+            start = sentence.lower().find(finding.fragment.lower())
+            if start < 0 or not sentence[:start].rstrip().endswith(","):
+                finding.severity = "info"
+        return True
+
+    def _confirm(self, finding, sentence: str) -> bool:
         fragment = finding.fragment.lower()
         if finding.rule == "STR043":
             if fragment in RU_HEDGES:
@@ -268,10 +332,18 @@ class RuLinter(utr_lint.Linter):
             return morph.pos(fragment) in ("PRTF", "PRTS")
         if finding.rule == "STR011" and single:
             return morph.pos(fragment) == "GRND"
-        if finding.rule == "STR012" and single and not fragment.endswith(("ся", "сь")):
+        if finding.rule == "STR012" and single:
+            if fragment.endswith(("ся", "сь")):
+                return morph.reflexive_passive(fragment)
             return morph.pos(fragment) == "PRTS"
         if finding.rule == "STR020":
-            return morph.longest_noun_run(finding.fragment) >= 3
+            runs = morph.noun_runs(sentence)
+            if not runs:
+                return False
+            finding.fragment = runs[0]
+            finding.message = ("Цепочка существительных: «%s». Примените глагол или сокращение."
+                               % runs[0])
+            return True
         if finding.rule == "STR030":
             return morph.any_imperative(fragment, "sing")
         if finding.rule == "STR031":

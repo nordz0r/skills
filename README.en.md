@@ -55,6 +55,7 @@ claude plugin install nextcloud@nord-skills        # Nextcloud: files + Collecti
 claude plugin install openwrt-routing@nord-skills  # OpenWrt (AmneziaWG, Podkop, zapret)
 claude plugin install telegram-formatting@nord-skills  # Telegram Rich Markdown/HTML
 claude plugin install pr-lens-diagrams@nord-skills     # PR Lens animated diagrams
+claude plugin install plain-tech-text@nord-skills      # Plain technical text: УТР + STE
 
 # Inside an active Claude Code interactive session:
 /plugin marketplace add nordz0r/skills
@@ -248,6 +249,7 @@ Call the skill by name in your first prompt.
 Use agency-devops-automator and build CI/CD for k3s with rollback.
 Use agency-technical-writer and rewrite a stale runbook.
 Use telegram-formatting for a Telegram Rich Markdown reply.
+Use plain-tech-text to rewrite a tool description by STE rules so an agent cannot misread it.
 ```
 
 #### Automatic triggering

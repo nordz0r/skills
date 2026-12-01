@@ -2,8 +2,8 @@ import contextlib
 import io
 import os
 import sys
-import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -48,6 +48,22 @@ class RussianTest(unittest.TestCase):
         self.assertIn("PTT-RU-NOMIN", ids(rules("Сервис выполняет проверку данных.")))
         self.assertNotIn("PTT-RU-NOMIN", ids(rules("Инженер проводит линию связи.")))
         self.assertNotIn("PTT-RU-NOMIN", ids(rules("Инженер проводит нитку через отверстие.")))
+
+    def test_passive_in_description_is_info(self):
+        found = [f for f in rules("Данные были сохранены в базу.") if f.rule == "STR012"]
+        self.assertTrue(found)
+        self.assertTrue(all(f.severity == "info" for f in found))
+        found = [f for f in rules("Убедитесь, что данные были сохранены в базу.") if f.rule == "STR012"]
+        self.assertTrue(any(f.severity == "warning" for f in found))
+
+    def test_lone_participle_is_info_and_participial_phrase_warns(self):
+        lone = [f for f in rules("Откройте сгенерированный файл.") if f.rule == "STR010"]
+        phrase = [f for f in rules("Откройте файл, сгенерированный установщиком.") if f.rule == "STR010"]
+        self.assertTrue(all(f.severity == "info" for f in lone))
+        self.assertTrue(any(f.severity == "warning" for f in phrase))
+
+    def test_quoted_label_is_not_flagged(self):
+        self.assertNotIn("STR012", ids(rules("Оставьте задачу в статусе «Открыт».")))
 
     def test_kotoryj_chain(self):
         text = "Агент читает файл, который создал сервис, который запускает cron."
@@ -156,6 +172,17 @@ class MorphologyTest(unittest.TestCase):
         text = "Сначала остановите сервис, затем измените параметры."
         self.assertIn("STR031", ids(rules(text, morph=MORPH)))
 
+    def test_middle_voice_is_not_passive(self):
+        found = rules("Удалите кэш, если сборка ломается.", morph=MORPH)
+        self.assertNotIn("STR012", ids(found))
+        found = rules("Удалите кэш, если файл удаляется дважды.", morph=MORPH)
+        self.assertIn("STR012", ids(found))
+
+    def test_noun_chain_stops_at_punctuation(self):
+        self.assertNotIn("STR020", ids(rules("Задайте права: создание, изменение, удаление.", morph=MORPH)))
+        self.assertIn("STR020", ids(rules("Отправьте запрос менеджеру процесса управления конфигурациями.",
+                                         morph=MORPH)))
+
     def test_adjective_is_not_a_participle(self):
         found = rules("Современный интерфейс показывает журнал.", morph=MORPH)
         self.assertNotIn("STR010", ids(found))
@@ -177,14 +204,12 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 2)
 
     def test_baseline_tolerates_known_findings(self):
-        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as fh:
-            fh.write("Perform an analysis of the log.\n")
-        try:
-            base = [fh.name, "--morph", "off", "--genre", "procedure"]
+        base = ["-", "--morph", "off", "--genre", "procedure"]
+        text = "Perform an analysis of the log.\n"
+        with mock.patch("sys.stdin", io.StringIO(text)):
             self.assertEqual(self.run_main(base)[0], 1)
+        with mock.patch("sys.stdin", io.StringIO(text)):
             self.assertEqual(self.run_main(base + ["--baseline", "1"])[0], 0)
-        finally:
-            os.unlink(fh.name)
 
 
 class FidelityTest(unittest.TestCase):
@@ -204,7 +229,7 @@ class FidelityTest(unittest.TestCase):
         self.assertEqual(self.verdict("~~~sh\nmake build\n~~~\n", "~~~sh\nmake clean\n~~~\n"), "FAIL")
         self.assertEqual(self.verdict("Clean /tmp now.", "Clean /opt now."), "FAIL")
         self.assertEqual(self.verdict("Set max_retries.", "Set min_retries."), "FAIL")
-        self.assertNotEqual(self.verdict("Run it.", "Run it with `--force`."), "PASS")
+        self.assertNotEqual(self.verdict("Start the job.", "Start the job with `retries: 3`."), "PASS")
         self.assertEqual(self.verdict("Edit /etc/hosts.", "Open /etc/hosts and edit it."), "PASS")
 
     def test_condition_polarity_and_negation_target(self):
@@ -243,6 +268,11 @@ class FidelityTest(unittest.TestCase):
                                       "1. Остановите сервис.\n2. Запустите сервис."), "PASS")
         self.assertNotEqual(self.verdict("The services switched over to the new cluster.",
                                          "The services now run on the new cluster."), "FAIL")
+
+    def test_slash_pairs_in_prose_are_not_paths(self):
+        self.assertEqual(self.verdict("Проверьте имя/маска и DNS/WEB-статусы на ml-02/04.",
+                                      "Проверьте имя, маску, статусы DNS и WEB на ml-02 и ml-04."), "PASS")
+        self.assertEqual(self.verdict("Edit docs/setup.md.", "Edit the setup file."), "FAIL")
 
     def test_identical_text_passes(self):
         text = "Если под работает, не удаляйте том. Подождите не менее 30 секунд."

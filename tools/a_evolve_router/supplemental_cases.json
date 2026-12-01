@@ -96,5 +96,26 @@
     "expected_skill": "telegram-formatting",
     "expected_output": "Telegram media/banner policy, not a visual admin-panel redesign.",
     "split": "holdout"
+  },
+  {
+    "task_id": "plain-tech-text__neg-writer",
+    "prompt": "Абзац в runbook читается двояко и полон канцелярита: «необходимо произвести остановку». Перепиши формулировки по УТР, структуру документа не трогай.",
+    "expected_skill": "plain-tech-text",
+    "expected_output": "Sentence-level УТР rewrite, not a technical-writer restructuring of the document.",
+    "split": "train"
+  },
+  {
+    "task_id": "agency-technical-writer__neg-plain",
+    "prompt": "Нужен новый README для infra repo: разделы prerequisites, commands, validation, rollback и contributor guide.",
+    "expected_skill": "agency-technical-writer",
+    "expected_output": "Document structure and content are the task; sentence-level plain-language rules are secondary.",
+    "split": "train"
+  },
+  {
+    "task_id": "plain-tech-text__neg-telegram",
+    "prompt": "Сообщение об ошибке для агента можно понять двояко: «An error may have occurred due to a possible mismatch». Сделай его однозначным, хедж сохрани.",
+    "expected_skill": "plain-tech-text",
+    "expected_output": "Unambiguous error message with the hedge kept, not Telegram formatting.",
+    "split": "holdout"
   }
 ]
