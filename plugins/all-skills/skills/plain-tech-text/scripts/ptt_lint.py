@@ -131,6 +131,7 @@ GENRES: Dict[str, Genre] = {
 # Flavored genres keep the structure rules and relax the lexical ones.
 FLAVORED = {
     ("ru", "STR001"): "warning",
+    ("ru", "PTT-RU-SEMI"): "warning",
     ("ru", "STR012"): "info",
     ("ru", "STR030"): "warning",
     ("ru", "STR041"): "info",
@@ -153,6 +154,8 @@ EN_SOURCE = {"marketing-adjective": "style check (asd-ste100-skill)",
 OWN_RULES = [
     ("PTT-RU-KOTOR", "warning", "ru", "GOST R 58049-2017 8.2.3.14",
      "Two or more «который» clauses in one sentence"),
+    ("PTT-RU-SEMI", "error", "ru", "GOST R 58049-2017 8.2.3.14",
+     "Semicolon in a Russian sentence (project rule, as STE 8.1)"),
     ("PTT-RU-NOMIN", "warning", "ru", "GOST R 58049-2017 8.2.3.10",
      "Weak verb in any tense + verbal noun («выполняет проверку»)"),
 ]
@@ -249,6 +252,9 @@ class RuLinter(utr_lint.Linter):
         kept = [f for f in out[start:] if self._keep(f, sentence)]
         del out[start:]
         out.extend(kept)
+        if ";" in sentence and not any(f.rule == "STR050" for f in kept):
+            self.add(out, path, line, "PTT-RU-SEMI", "error", "8.2.3.14",
+                     "Точка с запятой. Разделите предложение на простые.", ";")
         if len(KOTOR.findall(sentence)) >= 2:
             self.add(out, path, line, "PTT-RU-KOTOR", "warning", "8.2.3.14",
                      "Несколько придаточных с «который». Разбейте предложение.",

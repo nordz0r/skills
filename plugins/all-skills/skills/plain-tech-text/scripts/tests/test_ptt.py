@@ -65,6 +65,12 @@ class RussianTest(unittest.TestCase):
     def test_quoted_label_is_not_flagged(self):
         self.assertNotIn("STR012", ids(rules("Оставьте задачу в статусе «Открыт».")))
 
+    def test_russian_semicolon(self):
+        found = [f for f in rules("Остановите сервис; затем обновите конфигурацию.") if f.rule == "PTT-RU-SEMI"]
+        self.assertEqual([f.severity for f in found], ["error"])
+        found = [f for f in rules("Сервис читает файл; формат задан.", genre="docs") if f.rule == "PTT-RU-SEMI"]
+        self.assertEqual([f.severity for f in found], ["warning"])
+
     def test_kotoryj_chain(self):
         text = "Агент читает файл, который создал сервис, который запускает cron."
         self.assertIn("PTT-RU-KOTOR", ids(rules(text)))

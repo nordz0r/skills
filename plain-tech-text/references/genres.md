@@ -42,6 +42,7 @@ Strict genres keep the engine severities. Flavored genres lower these rules:
 | Language | Rule | Strict | Flavored |
 |---|---|---|---|
 | ru | STR001 sentence length | error | warning |
+| ru | PTT-RU-SEMI semicolon | error | warning |
 | ru | STR012 passive voice | warning | info |
 | ru | STR030 singular imperative | error | warning |
 | ru | STR041 foreign word | warning | info |
