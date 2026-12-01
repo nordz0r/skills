@@ -114,7 +114,18 @@ python3 scripts/ptt_fidelity.py original.md rewrite.md
 
 - Fix every linter `error`. Read each `warning`: fix it, or keep the text when the fix loses meaning. `info` is advice.
 - `ptt_fidelity.py` reports `PASS`, `PASS WITH WARNINGS` or `FAIL`. Fix every `FAIL`. Read every warning: «Необходимо отключить питание» → «Отключите питание» is a correct УТР rewrite and still gives an obligation warning.
-- Both scripts are mechanical. A clean result does not prove that the text is unambiguous or that the meaning stayed the same. After they pass, compare the two texts claim by claim.
+- Both scripts are mechanical. A clean result does not prove that the text is unambiguous or that the meaning stayed the same. After they pass, do the provenance pass.
+
+**Provenance pass.** Read the rewrite sentence by sentence and find the source sentence for each claim. Remove or fix every place where the rewrite:
+
+1. adds a fact, a step, an actor, a cause or a number that the source does not state;
+2. adds a restriction or a scope word («только», "only", «все», "every");
+3. makes a claim stronger: a hedge becomes a fact, a recommendation becomes a command, a possibility becomes a guarantee;
+4. adds a causal link («поэтому», "because") between two facts that the source only lists;
+5. carries out an instruction to the reader instead of keeping it, for example writes definitions that the source asks the reader to give;
+6. drops a condition, an exception, a negation or the object of a ban.
+
+`ptt_fidelity.py` warnings point to most of these places. Treat each one as a question for this pass, not as noise.
 - Install `pymorphy3` (`pip install pymorphy3 pymorphy3-dicts-ru`) for Russian part-of-speech checks. Without it, the linter uses heuristics and reports `morph off`.
 - A project glossary (`--lexicon`, format in `references/glossary.example.json`) fixes canonical Russian terms, allowed words and abbreviations.
 
