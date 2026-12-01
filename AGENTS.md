@@ -89,7 +89,7 @@ Design agency skills (`agency-ui-designer`, `agency-ux-architect`, `agency-ux-re
 - `atlassian`
 - `context-audit`
 
-Standalone skills outside those families: `opencodex-guide`, `pr-lens-diagrams`, `telegram-formatting`.
+Standalone skills outside those families: `opencodex-guide`, `pr-lens-diagrams`, `telegram-formatting`, `plain-tech-text`.
 
 ## WHERE TO LOOK
 
@@ -205,12 +205,13 @@ npx skills add nordz0r/skills -s litellm-guide -g
 
 ## NOTES
 
-- Current inventory: 27 skills total.
+- Current inventory: 28 skills total.
 - `pr-lens-diagrams` is a standalone skill (`SKILL.md` in English, Russian text in `references/README.ru.md`) with `scripts/` (setup/build/record) and `examples/`; grouping `Diagrams` in `skills.sh.json`.
 - `agency-*` accounts for 6 remaining engineering skills (design four removed 2026-09-20).
 - `open-webui-guide` has 11 reference files and is still the largest single documentation set.
 - `litellm-guide` has 6 reference files, an OpenAI agent metadata file, and evals for `a_evolve_router`.
 - `telegram-formatting` is a standalone skill (not in `ai-tools`); grouping `Telegram` in `skills.sh.json`.
+- `plain-tech-text` is a standalone skill (grouping `Writing` in `skills.sh.json`): Russian УТР + English STE rewrite rules, `scripts/ptt_lint.py` and `scripts/ptt_fidelity.py`. `scripts/vendor/` holds the MIT engines (loadkpi `utr_lint.py`, danyuchn `ste_lint.py`) with pinned commits; `ste_lint.py` ships without its upstream `selftest()` body because SkillEvaluator cannot parse it. Update them only by the steps in `scripts/vendor/README.md`. Tests: `python3 plain-tech-text/scripts/ptt_lint.py --selftest`.
 - Removed design agency skills (2026-09-20): `agency-ui-designer`, `agency-ux-architect`, `agency-ux-researcher`, `agency-whimsy-injector`.
 - Removed `lightpanda-browser` (2026-09-20): unused in this estate; Playwright skill already gone.
 - Removed `omniroute-guide` (2026-10-03): OmniRoute is retired in this estate and will not return.
