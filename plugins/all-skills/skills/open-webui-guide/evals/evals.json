@@ -1,0 +1,19 @@
+{
+  "skill_name": "open-webui-guide",
+  "evals": [
+    {
+      "id": 1,
+      "split": "train",
+      "prompt": "We scaled Open WebUI to two replicas. A chat started on one sometimes loses realtime updates when the next request lands on the other. Both still use their own default SQLite files. What should be shared?",
+      "expected_output": "Separates persistent database and uploads from Socket.IO coordination; discusses shared database, shared storage and Redis-backed realtime adapter, consistent app secrets and checks across replicas.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "split": "holdout",
+      "prompt": "In Open WebUI I want to normalize a prompt before it reaches the existing model, add a button after a response, and keep document search in Knowledge. Which extension types fit each part, and can a retrieved instruction override our policy?",
+      "expected_output": "Maps request transformation to a filter and post-response button to an action, distinguishes a pipe or external pipeline from these and explains Knowledge/RAG retrieval. Treats retrieved text as untrusted data, not policy.",
+      "files": []
+    }
+  ]
+}

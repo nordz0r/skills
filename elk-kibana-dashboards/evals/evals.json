@@ -1,0 +1,19 @@
+{
+  "skill_name": "elk-kibana-dashboards",
+  "evals": [
+    {
+      "id": 1,
+      "split": "train",
+      "prompt": "I need a Kibana panel showing the percentage of checkout requests that fail each minute, split by region. Logs have status_code, route and region. What should I configure in Lens?",
+      "expected_output": "Verify field types and time field, filter to checkout requests, divide failures by all matching requests within each region and time bucket, format as percent and compare counts with Discover.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "split": "holdout",
+      "prompt": "Discover finds a timeout phrase, but a terms chart grouped by message is empty. Walk me through telling a time-filter issue from a non-aggregatable text field without reindexing first.",
+      "expected_output": "Check data view, time range and shared filters; inspect mapping and field capabilities for message and keyword variants; use an aggregatable field or suitable runtime alternative and verify counts.",
+      "files": []
+    }
+  ]
+}

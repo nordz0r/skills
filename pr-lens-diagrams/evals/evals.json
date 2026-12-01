@@ -1,0 +1,19 @@
+{
+  "skill_name": "pr-lens-diagrams",
+  "evals": [
+    {
+      "id": 1,
+      "split": "train",
+      "prompt": "Draw an animated architecture diagram for a parcel kiosk that publishes scans to a queue, a worker that stores them, and an operator screen that reads the store. I need a standalone SVG, not a hosted link.",
+      "expected_output": "Return a validated graph and standalone animated architecture SVG with labeled directional edges and legible lanes matching the described topology; no publication.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "split": "holdout",
+      "prompt": "For the training chat, make a looping GIF of a refund: desk sends request, ledger confirms, desk notifies customer. The order matters more than showing every service at once.",
+      "expected_output": "Use an ordered data-flow sequence with distinct request, confirmation and notification steps; capture the browser-rendered animation over a full loop and deliver a legible local GIF.",
+      "files": []
+    }
+  ]
+}
