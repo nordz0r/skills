@@ -9,7 +9,7 @@
 <p align="center"><a href="README.md">Русский</a> · <b>English</b></p>
 
 <p align="center">
-  <a href="#catalog"><img alt="skills" src="https://img.shields.io/badge/skills-27-58a6ff?style=flat-square"></a>
+  <a href="#catalog"><img alt="skills" src="https://img.shields.io/badge/skills-28-58a6ff?style=flat-square"></a>
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square">
   <img alt="Codex" src="https://img.shields.io/badge/Codex-plugin-10a37f?style=flat-square">
   <img alt="Hermes" src="https://img.shields.io/badge/Hermes-skills-8957e5?style=flat-square">
@@ -18,7 +18,7 @@
   <a href="https://github.com/nordz0r/skills/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nordz0r/skills?style=flat-square&logo=github"></a>
 </p>
 
-27 skills for `Claude Code`, `Codex`, `Hermes` and other agents that read `SKILL.md`: DevOps and SRE, Linux and Docker, LiteLLM and Open WebUI, context audits, Nextcloud and Atlassian, OpenWrt, Telegram and animated diagrams. Each skill is a folder with `SKILL.md` plus optional `references/`, `scripts/` and `evals/`. `SKILL.md` files are in English; translated skills keep the Russian original in `references/README.ru.md`.
+28 skills for `Claude Code`, `Codex`, `Hermes` and other agents that read `SKILL.md`: DevOps and SRE, Linux and Docker, LiteLLM and Open WebUI, context audits, Nextcloud and Atlassian, OpenWrt, Telegram and animated diagrams. Each skill is a folder with `SKILL.md` plus optional `references/`, `scripts/` and `evals/`. `SKILL.md` files are in English; translated skills keep the Russian original in `references/README.ru.md`.
 
 ## ⚡ Quick start
 
@@ -47,7 +47,7 @@ This repository is structured for universal integration: install it directly as 
 claude plugin marketplace add nordz0r/skills
 
 # 2. Install bundle or individual plugins:
-claude plugin install all-skills@nord-skills       # Complete 27 skills collection
+claude plugin install all-skills@nord-skills       # Complete 28 skills collection
 claude plugin install agency-skills@nord-skills    # Agency engineering bundle
 claude plugin install infra-linux@nord-skills      # Linux, Docker, CI/CD, Ansible
 claude plugin install ai-tools@nord-skills         # 7 skills: LiteLLM, WebUI, OpenCodex, context audits, and more
@@ -172,6 +172,7 @@ The skill folders and `.claude-plugin/marketplace.json` are the source of truth.
 | 🔐 | [`agency-security-engineer`](agency-security-engineer/) | Threat modeling, auth, secrets, hardening |
 | 🗄️ | [`agency-database-optimizer`](agency-database-optimizer/) | PostgreSQL/MySQL: schema, indexes, EXPLAIN, migrations |
 | ✍️ | [`agency-technical-writer`](agency-technical-writer/) | README, runbooks, migration guides, operator docs |
+| 🧾 | [`plain-tech-text`](plain-tech-text/) | Unambiguous technical text: Russian УТР (GOST R 58049-2017) and ASD-STE100, linter and meaning check |
 | 🎤 | [`preview-interview`](preview-interview/) | Interview prep and mock sessions |
 
 ### 🐧 Linux, Docker, CI/CD

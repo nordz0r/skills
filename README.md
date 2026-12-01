@@ -9,7 +9,7 @@
 <p align="center"><b>Русский</b> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="#каталог"><img alt="skills" src="https://img.shields.io/badge/skills-27-58a6ff?style=flat-square"></a>
+  <a href="#каталог"><img alt="skills" src="https://img.shields.io/badge/skills-28-58a6ff?style=flat-square"></a>
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square">
   <img alt="Codex" src="https://img.shields.io/badge/Codex-plugin-10a37f?style=flat-square">
   <img alt="Hermes" src="https://img.shields.io/badge/Hermes-skills-8957e5?style=flat-square">
@@ -18,7 +18,7 @@
   <a href="https://github.com/nordz0r/skills/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nordz0r/skills?style=flat-square&logo=github"></a>
 </p>
 
-27 skills для `Claude Code`, `Codex`, `Hermes` и других агентов, которые читают `SKILL.md`. Внутри DevOps и SRE, Linux и Docker, LiteLLM и Open WebUI, аудит контекста, Nextcloud и Atlassian, OpenWrt, Telegram и анимированные диаграммы. Каждый skill — папка с `SKILL.md` и, при необходимости, `references/`, `scripts/` и `evals/`.
+28 skills для `Claude Code`, `Codex`, `Hermes` и других агентов, которые читают `SKILL.md`. Внутри DevOps и SRE, Linux и Docker, LiteLLM и Open WebUI, аудит контекста, Nextcloud и Atlassian, OpenWrt, Telegram и анимированные диаграммы. Каждый skill — папка с `SKILL.md` и, при необходимости, `references/`, `scripts/` и `evals/`.
 
 ## ⚡ Быстрый старт
 
@@ -47,7 +47,7 @@ npx skills add nordz0r/skills
 claude plugin marketplace add nordz0r/skills
 
 # 2. Установить бандл или отдельные плагины:
-claude plugin install all-skills@nord-skills       # Все 27 скиллов
+claude plugin install all-skills@nord-skills       # Все 28 скиллов
 claude plugin install agency-skills@nord-skills    # Agency engineering (6 скиллов)
 claude plugin install infra-linux@nord-skills      # Linux, Docker, CI/CD, Ansible
 claude plugin install ai-tools@nord-skills         # 7 скиллов: LiteLLM, WebUI, OpenCodex, аудит контекста и др.
@@ -178,6 +178,7 @@ hermes skills update open-webui-guide --force
 | 🔐 | [`agency-security-engineer`](agency-security-engineer/) | Threat modeling, auth, секреты, hardening |
 | 🗄️ | [`agency-database-optimizer`](agency-database-optimizer/) | PostgreSQL/MySQL: схемы, индексы, EXPLAIN, миграции |
 | ✍️ | [`agency-technical-writer`](agency-technical-writer/) | README, runbook, migration guide, operator docs |
+| 🧾 | [`plain-tech-text`](plain-tech-text/) | Однозначный технический текст: УТР (ГОСТ Р 58049-2017) и ASD-STE100, линтер и проверка смысла |
 | 🎤 | [`preview-interview`](preview-interview/) | Подготовка к интервью и mock-сессии |
 
 ### 🐧 Linux, Docker, CI/CD

@@ -11,7 +11,7 @@
     {
       "name": "all-skills",
       "displayName": "All Skills (Full Bundle)",
-      "description": "Complete collection of all 27 DevOps, SRE, AI tooling, Linux, and OpenWrt skills",
+      "description": "Complete collection of all 28 DevOps, SRE, AI tooling, Linux, and OpenWrt skills",
       "version": "1.0.0",
       "source": "./",
       "strict": false,
@@ -237,6 +237,22 @@
         "readme",
         "runbooks",
         "docs"
+      ]
+    },
+    {
+      "name": "plain-tech-text",
+      "displayName": "Plain Technical Text (RU УТР + EN STE)",
+      "description": "Rewrite and audit Russian and English technical text by УТР (ГОСТ Р 58049-2017) and ASD-STE100 rules, adaptive by genre, with a linter and a meaning check",
+      "source": "./plain-tech-text",
+      "strict": false,
+      "category": "engineering",
+      "tags": [
+        "writing",
+        "plain-language",
+        "ste100",
+        "utr",
+        "russian",
+        "technical-writing"
       ]
     },
     {

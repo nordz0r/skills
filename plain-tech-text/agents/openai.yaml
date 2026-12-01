@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plain Technical Text"
+  short_description: "Rewrite or audit Russian (УТР) and English (STE) technical text so that an agent or a person cannot misread it."
+  default_prompt: "Use $plain-tech-text to rewrite this text by УТР or ASD-STE100 rules for its genre, keep every fact and hedge, and verify the result with ptt_lint.py and ptt_fidelity.py."
