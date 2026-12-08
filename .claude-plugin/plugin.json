@@ -34,6 +34,7 @@
     "./opencodex-guide",
     "./telegram-formatting",
     "./pr-lens-diagrams",
-    "./context-audit"
+    "./context-audit",
+    "./factcheck"
   ]
 }

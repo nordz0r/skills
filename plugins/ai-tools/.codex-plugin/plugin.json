@@ -1,7 +1,7 @@
 {
   "name": "ai-tools",
   "version": "1.0.0",
-  "description": "7 skills covering LiteLLM, Open WebUI, Open Terminal, ELK, OpenCodex, interview prep, and context audits",
+  "description": "8 skills covering LiteLLM, Open WebUI, Open Terminal, ELK, OpenCodex, interview prep, context audits, and Russian claim fact-checking",
   "author": {
     "name": "NorD",
     "url": "https://github.com/nordz0r/skills"
@@ -21,8 +21,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "AI Tooling, Proxies & Automation Bundle",
-    "shortDescription": "7 skills covering LiteLLM, Open WebUI, Open Terminal, ELK, OpenCodex, interview prep, and context audits",
-    "longDescription": "7 skills covering LiteLLM, Open WebUI, Open Terminal, ELK, OpenCodex, interview prep, and context audits",
+    "shortDescription": "8 skills covering LiteLLM, Open WebUI, Open Terminal, ELK, OpenCodex, interview prep, context audits, and Russian claim fact-checking",
+    "longDescription": "8 skills covering LiteLLM, Open WebUI, Open Terminal, ELK, OpenCodex, interview prep, context audits, and Russian claim fact-checking",
     "developerName": "NorD",
     "category": "Productivity",
     "capabilities": [

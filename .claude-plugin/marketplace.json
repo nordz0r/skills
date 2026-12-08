@@ -11,7 +11,7 @@
     {
       "name": "all-skills",
       "displayName": "All Skills (Full Bundle)",
-      "description": "Complete collection of all 28 DevOps, SRE, AI tooling, Linux, and OpenWrt skills",
+      "description": "Complete collection of all 29 DevOps, SRE, AI tooling, Linux, and OpenWrt skills",
       "version": "1.0.0",
       "source": "./",
       "strict": false,
@@ -79,7 +79,7 @@
     {
       "name": "ai-tools",
       "displayName": "AI Tooling, Proxies & Automation Bundle",
-      "description": "7 skills covering LiteLLM, Open WebUI, Open Terminal, ELK, OpenCodex, interview prep, and context audits",
+      "description": "8 skills covering LiteLLM, Open WebUI, Open Terminal, ELK, OpenCodex, interview prep, context audits, and Russian claim fact-checking",
       "version": "1.0.0",
       "source": "./",
       "strict": true,
@@ -91,7 +91,8 @@
         "./elk-kibana-dashboards",
         "./preview-interview",
         "./opencodex-guide",
-        "./context-audit"
+        "./context-audit",
+        "./factcheck"
       ],
       "tags": [
         "litellm",
@@ -573,6 +574,21 @@
         "architecture",
         "data-flow",
         "gif"
+      ]
+    }
+    ,
+    {
+      "name": "factcheck",
+      "displayName": "Russian Claim Fact-Check",
+      "description": "Fact-check Russian claims in Telegram: /factcheck on a forwarded or replied message, verdict scale, GFM table of sub-claims, Lapsha Media, Provereno.Media and catalogs",
+      "source": "./factcheck",
+      "strict": false,
+      "category": "ai-tools",
+      "tags": [
+        "fact-check",
+        "russian",
+        "telegram",
+        "verification"
       ]
     }
   ]

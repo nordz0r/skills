@@ -9,7 +9,7 @@
 <p align="center"><b>Русский</b> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="#каталог"><img alt="skills" src="https://img.shields.io/badge/skills-28-58a6ff?style=flat-square"></a>
+  <a href="#каталог"><img alt="skills" src="https://img.shields.io/badge/skills-29-58a6ff?style=flat-square"></a>
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square">
   <img alt="Codex" src="https://img.shields.io/badge/Codex-plugin-10a37f?style=flat-square">
   <img alt="Hermes" src="https://img.shields.io/badge/Hermes-skills-8957e5?style=flat-square">
@@ -18,7 +18,7 @@
   <a href="https://github.com/nordz0r/skills/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nordz0r/skills?style=flat-square&logo=github"></a>
 </p>
 
-28 skills для `Claude Code`, `Codex`, `Hermes` и других агентов, которые читают `SKILL.md`. Внутри DevOps и SRE, Linux и Docker, LiteLLM и Open WebUI, аудит контекста, Nextcloud и Atlassian, OpenWrt, Telegram и анимированные диаграммы. Каждый skill — папка с `SKILL.md` и, при необходимости, `references/`, `scripts/` и `evals/`.
+29 skills для `Claude Code`, `Codex`, `Hermes` и других агентов, которые читают `SKILL.md`. Внутри DevOps и SRE, Linux и Docker, LiteLLM и Open WebUI, аудит контекста, Nextcloud и Atlassian, OpenWrt, Telegram, проверка фактов и анимированные диаграммы. Каждый skill — папка с `SKILL.md` и, при необходимости, `references/`, `scripts/` и `evals/`.
 
 ## ⚡ Быстрый старт
 
@@ -47,14 +47,15 @@ npx skills add nordz0r/skills
 claude plugin marketplace add nordz0r/skills
 
 # 2. Установить бандл или отдельные плагины:
-claude plugin install all-skills@nord-skills       # Все 28 скиллов
+claude plugin install all-skills@nord-skills       # Все 29 скиллов
 claude plugin install agency-skills@nord-skills    # Agency engineering (6 скиллов)
 claude plugin install infra-linux@nord-skills      # Linux, Docker, CI/CD, Ansible
-claude plugin install ai-tools@nord-skills         # 7 скиллов: LiteLLM, WebUI, OpenCodex, аудит контекста и др.
+claude plugin install ai-tools@nord-skills         # 8 скиллов: LiteLLM, WebUI, OpenCodex, аудит контекста, factcheck и др.
 claude plugin install nextcloud@nord-skills        # Nextcloud: файлы + Collectives wiki
 claude plugin install openwrt-routing@nord-skills  # OpenWrt (AmneziaWG, Podkop, zapret)
 claude plugin install telegram-formatting@nord-skills  # Telegram Rich Markdown/HTML
 claude plugin install pr-lens-diagrams@nord-skills     # PR Lens animated diagrams
+claude plugin install factcheck@nord-skills            # Проверка фактов на русском (/factcheck)
 claude plugin install plain-tech-text@nord-skills      # Однозначный текст: УТР + STE
 
 # Внутри интерактивной сессии Claude Code:
@@ -206,8 +207,7 @@ hermes skills update open-webui-guide --force
 | 📚 | [`nextcloud-collectives`](nextcloud-collectives/) | Вики Nextcloud Collectives: страницы, поиск, теги |
 | 🔎 | [`elk-kibana-dashboards`](elk-kibana-dashboards/) | Elasticsearch/Kibana: логи, дашборды, KQL |
 | 🧷 | [`atlassian`](atlassian/) | Jira, Confluence, Bitbucket: Cloud и Data Center |
-
-`context-audit` разбирает статический префикс, system prompt, схемы инструментов и историю; отделяет оценки токенов от provider prompt usage. Поддерживает нативные снимки OMP и локальные запросы `/dump`, явно помечает эвристический fallback и не меняет конфигурацию автоматически.
+| 🔍 | [`factcheck`](factcheck/) | Фактчек русских утверждений: /factcheck, вердикт и источники |
 
 ### ✈️ Telegram и диаграммы
 

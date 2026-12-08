@@ -9,7 +9,7 @@
 <p align="center"><a href="README.md">Русский</a> · <b>English</b></p>
 
 <p align="center">
-  <a href="#catalog"><img alt="skills" src="https://img.shields.io/badge/skills-28-58a6ff?style=flat-square"></a>
+  <a href="#catalog"><img alt="skills" src="https://img.shields.io/badge/skills-29-58a6ff?style=flat-square"></a>
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square">
   <img alt="Codex" src="https://img.shields.io/badge/Codex-plugin-10a37f?style=flat-square">
   <img alt="Hermes" src="https://img.shields.io/badge/Hermes-skills-8957e5?style=flat-square">
@@ -18,7 +18,7 @@
   <a href="https://github.com/nordz0r/skills/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nordz0r/skills?style=flat-square&logo=github"></a>
 </p>
 
-28 skills for `Claude Code`, `Codex`, `Hermes` and other agents that read `SKILL.md`: DevOps and SRE, Linux and Docker, LiteLLM and Open WebUI, context audits, Nextcloud and Atlassian, OpenWrt, Telegram and animated diagrams. Each skill is a folder with `SKILL.md` plus optional `references/`, `scripts/` and `evals/`. `SKILL.md` files are in English; translated skills keep the Russian original in `references/README.ru.md`.
+29 skills for `Claude Code`, `Codex`, `Hermes` and other agents that read `SKILL.md`: DevOps and SRE, Linux and Docker, LiteLLM and Open WebUI, context audits, Nextcloud and Atlassian, OpenWrt, Telegram, Russian fact-checking and animated diagrams. Each skill is a folder with `SKILL.md` plus optional `references/`, `scripts/` and `evals/`. `SKILL.md` files are in English; translated skills keep the Russian original in `references/README.ru.md`.
 
 ## ⚡ Quick start
 
@@ -47,14 +47,15 @@ This repository is structured for universal integration: install it directly as 
 claude plugin marketplace add nordz0r/skills
 
 # 2. Install bundle or individual plugins:
-claude plugin install all-skills@nord-skills       # Complete 28 skills collection
+claude plugin install all-skills@nord-skills       # Complete 29 skills collection
 claude plugin install agency-skills@nord-skills    # Agency engineering bundle
 claude plugin install infra-linux@nord-skills      # Linux, Docker, CI/CD, Ansible
-claude plugin install ai-tools@nord-skills         # 7 skills: LiteLLM, WebUI, OpenCodex, context audits, and more
+claude plugin install ai-tools@nord-skills         # 8 skills: LiteLLM, WebUI, OpenCodex, context audits, factcheck, and more
 claude plugin install nextcloud@nord-skills        # Nextcloud: files + Collectives wiki
 claude plugin install openwrt-routing@nord-skills  # OpenWrt (AmneziaWG, Podkop, zapret)
 claude plugin install telegram-formatting@nord-skills  # Telegram Rich Markdown/HTML
 claude plugin install pr-lens-diagrams@nord-skills     # PR Lens animated diagrams
+claude plugin install factcheck@nord-skills            # Russian claim fact-check (/factcheck)
 claude plugin install plain-tech-text@nord-skills      # Plain technical text: УТР + STE
 
 # Inside an active Claude Code interactive session:
@@ -200,6 +201,7 @@ The skill folders and `.claude-plugin/marketplace.json` are the source of truth.
 | 📚 | [`nextcloud-collectives`](nextcloud-collectives/) | Nextcloud Collectives wiki: pages, search, tags |
 | 🔎 | [`elk-kibana-dashboards`](elk-kibana-dashboards/) | Elasticsearch/Kibana: logs, dashboards, KQL |
 | 🧷 | [`atlassian`](atlassian/) | Jira, Confluence, Bitbucket: Cloud and Data Center |
+| 🔍 | [`factcheck`](factcheck/) | Fact-check Russian claims: /factcheck, verdict scale, sources |
 
 `context-audit` inventories the static prefix, system prompt, tool schemas, and history, separating token estimates from provider prompt usage. It supports native OMP snapshots and local `/dump` requests, labels heuristic fallback explicitly, and never writes configuration automatically.
 

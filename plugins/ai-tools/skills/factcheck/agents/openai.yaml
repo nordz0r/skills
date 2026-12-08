@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fact-Check (RU)"
+  short_description: "Russian claim fact-checking with Telegram rich reply."
+  default_prompt: "Use $factcheck to verify a Russian claim and reply with a verdict and sources."

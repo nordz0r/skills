@@ -205,7 +205,8 @@ npx skills add nordz0r/skills -s litellm-guide -g
 
 ## NOTES
 
-- Current inventory: 28 skills total.
+- Current inventory: 29 skills total.
+- `factcheck` is a standalone skill in the `ai-tools` bundle (grouping `AI Tooling, Proxies & Automation` in `skills.sh.json`): RU claim verification via `scripts/factcheck-lookup.py` (Lapsha Media wp-json + HTML search, GitHub catalogs Provereno.Media/Factcheck.kz/FACT.AFP, optional `FACTCHECK_API_KEY` for Google Fact Check Tools), five-point verdict scale, Telegram rich reply format. Selftest: `python3 factcheck/scripts/factcheck-lookup.py --selftest`.
 - `pr-lens-diagrams` is a standalone skill (`SKILL.md` in English, Russian text in `references/README.ru.md`) with `scripts/` (setup/build/record) and `examples/`; grouping `Diagrams` in `skills.sh.json`.
 - `agency-*` accounts for 6 remaining engineering skills (design four removed 2026-09-20).
 - `open-webui-guide` has 11 reference files and is still the largest single documentation set.
