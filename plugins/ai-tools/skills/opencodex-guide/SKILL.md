@@ -1,94 +1,118 @@
 ---
 name: opencodex-guide
-description: "Drive a running opencodex (`ocx`) proxy from the CLI — account pools, provider routing, model catalog, usage and cost attribution, request logs, access keys, storage cleanup, and the management API. Use when a task involves controlling or inspecting an opencodex proxy rather than editing the opencodex codebase. Triggers: ocx, opencodex, proxy control, account pool, pause account, pool strategy, provider routing, usage report, cost attribution, access key, request log, conversation trace, storage cleanup, management API."
+description: "Operate opencodex (`ocx`): discover CLI tasks offline, inspect local configuration, and manage a running proxy’s account pool, providers, models, routing, usage report, and management API. Use for proxy operation rather than editing the opencodex codebase."
 ---
 
 # Operating `ocx`
 
-`ocx` controls a locally running opencodex proxy. The CLI covers the dashboard's operational
-surface, subject to Consent and Secret-bearing commands below. `ocx capabilities`
-lists the *declared* index, not every verb.
+`ocx` supports local configuration and named live management workflows. Coverage is
+per task: provider edits, account selection, model visibility, routing reads, client
+integration controls and diagnostics have different transports and limits. A shared
+API prefix does not prove that every dashboard action has a CLI equivalent.
 
-Be precise about the gap, because guessing costs you more than reading: the capability index below
-is complete and authoritative for what it lists, and it does not yet list every management route.
-A route with no declared capability may still have a working command — `ocx access key` and
-`ocx route policy` both work while `capabilities --route` returns nothing for them. So use the
-index first, and fall back to `ocx <group> help` before concluding a capability is missing.
+This skill is for **operating** a proxy. `AGENTS_INSTALL.md` covers installation
+and operating consent; the repository `AGENTS.md` covers code changes.
 
-This skill is for **operating** a proxy. Two neighbours cover different jobs: `AGENTS_INSTALL.md`
-is for installing one, and the repository `AGENTS.md` is for changing the codebase.
+## Find the task offline
 
-## Start here
+Start at the smallest useful level; no running proxy is needed for help:
 
 ```bash
-ocx capabilities --json
+ocx help                         # compact root
+ocx help models                  # family and declared children
+ocx help models preset show      # exact leaf, when declared
+ocx help --all                   # full top-level reference, when needed
 ```
 
-That is the machine-readable index of declared verbs, the routes they drive, their flags, and whether they
-mutate. Read it first rather than guessing a command name. It is not exhaustive — an unmatched
-`--route` exits 4 when the table has no row, even if a working verb exists. The converse of
-generation also holds: a verb can exist without appearing here (`ocx access key`, `ocx route policy`).
+Then read only the matching [task chapter](references/01_management_surface.md).
+For example, use [providers/models](references/01_surface_providers-models.md)
+for catalog work or [Lab](references/01_surface_lab.md) for local evidence.
+Use `ocx help <family> <leaf>` or appended `--help`, not a trailing bare `help`
+after nested operands. Missing detail can fall back to family help; it is not
+proof that a runtime operation is absent.
 
-Narrow it when you already know what you want:
+For a route you already know, an optional lookup is:
 
 ```bash
-ocx capabilities --mutating-only --json      # only state-changing verbs
-ocx capabilities --route /api/logs           # which verbs drive one route
+ocx capabilities --route '/api/providers/{provider}/model-costs' --json
 ```
 
-An unmatched `--route` exits 4 rather than printing an empty success.
+This matches the **declared path template**, not a concrete provider URL or HTTP
+method. Exit 4 means no declaration matched. Full `ocx capabilities --json` and
+`--mutating-only --json` are useful for broad inventories, not mandatory preflight.
+Declarations describe the installed CLI; actual handlers remain the grammar authority.
 
-## Three steps before any management call
+## Choose a workflow
 
-1. `ocx ready --json` — is the proxy up and admitting requests?
-2. `ocx status --json` — is this binary the same build as the running proxy? A version skew means
-   the help and flags you just read describe a *different* build than the one answering.
-3. Then the real command, with `--json`.
+Start with the named read or preview, then follow its recipe. Help is offline;
+the target column describes execution. A listed write still needs authority for
+that task, and read-oriented probes can contact upstream services.
 
-Skipping step 2 is how an agent ends up reporting that a flag "does not work" when it simply does
-not exist in the running build yet.
+| Task domain | Start | Execution target | Verify the result |
+|---|---|---|---|
+| Lifecycle | `ocx status --json` | Local runtime | Compare readiness, runtime identity and version; [diagnosis](references/03_recipes.md#7-diagnose-management-api-is-unreachable) |
+| Providers and models | `ocx provider snapshot --json` | Live management; local authoring is separate | Read saved state and catalog disposition; [provider edits](references/03_recipes.md#6-save-locally-or-change-the-running-provider-configuration), [model identities](references/03_recipes.md#14-add-a-custom-model-locally-or-on-the-running-proxy) |
+| Accounts | `ocx account list --json` | Live management | Read active/selected state; quota is opt-in and can probe upstream; [pool policy](references/03_recipes.md#17-inspect-pool-policy-before-changing-account-scope), [per-key quota](references/03_recipes.md#30-read-one-api-key-pools-quota) |
+| Agents and routing | `ocx route policy list --json` | Live management; `v2` distinguishes local and live | Inspect revision, saved overrides and apply outcome; [routing edits](references/03_recipes.md#15-create-or-revise-a-routing-profile-from-an-editable-document), [runtime settings](references/03_recipes.md#20-change-runtime-settings-and-v2-with-explicit-targets) |
+| Integrations | `ocx help integration` | Selected runtime and its client files | Preview before applying; inspect refusals and ownership; [file integrations](references/03_recipes.md#21-preview-a-file-integration-then-commit-the-reviewed-plan) |
+| Observation and maintenance | `ocx logs filter --help` | Live management; connected `usage` is self-scoped | Retain window, filter and incomplete/partial facts; [filtered reads](references/03_recipes.md#28-select-a-bounded-log-window-and-search-usage-model-rows), [companion totals](references/03_recipes.md#29-read-the-saved-companion-usage-view) |
+| Access and remote | `ocx connect status --json` | Local connection; management runs on its serving host | Separate connection health, key scope and revocation; [remote targeting](references/05_remote_hub.md), [private key handoff](references/03_recipes.md#27-hand-off-a-selected-key-model-or-audio-check) |
+| Lab | `ocx help lab` | Local evidence; explicit probes and automation have effects | Inspect evidence and export/probe limits; [Lab workflow](references/03_recipes.md#13-inspect-local-lab-evidence-before-exporting-or-running-probes) |
 
-## Exit codes
+These are task entry points, not a count of GUI parity. Native window focus,
+browser presentation and session-only actions retain their own interfaces.
+Grant inspection does not authorize grant consumption; persisted local Desktop
+export does not export an unsaved dashboard draft.
 
-| Code | Meaning |
-|---|---|
-| 0 | success |
-| 2 | usage error — bad or missing arguments; nothing was sent |
-| 4 | not found — the named account, provider, key, or route does not exist |
-| 5 | conflict — a lock is held or the state changed under you; usually retryable |
-| 1 | everything else, including transport failure and any other HTTP error |
+## Before live management work
 
-**Never read a printed error with exit 0 as success.** Commands used to print a failure and exit 0;
-they no longer do, and a source scan keeps it that way. Exit 0 means no error was reported;
-inspect the result to see whether anything mutated (cleanup without `--yes` is a preview).
+1. `ocx ready --json` checks readiness (`ready`, `pending`, `failed`, `unreachable`).
+2. `ocx status --json` checks the target and `versionSkew.relation`. `unknown` is
+   not a confirmed match; a mismatch needs the intended installation resolved.
+3. Run the task with `--json` **only when that leaf supports it**. `ocx doctor`
+   rejects it; `ocx v2` supports JSON for both local and explicit live targets.
 
-## Reading a failure
+These checks do not require starting a proxy for offline help, local provider
+configuration, config validation or local Lab inspection. On a connected client,
+ordinary management commands do not automatically target the hub: perform them
+on the hub or use its dashboard. See [remote targeting](references/05_remote_hub.md).
 
-A management failure prints up to three lines: the message, then `reason:`, then `hint:`. The
-`reason` is the machine-actionable part — branch on it, not on the prose.
+Inspect both the exit code and receipt. Saved config, runtime application, client
+file convergence, skipped work and partial completion are different outcomes;
+read back the relevant setting after a write. Exit 0 also covers previews and
+intentional no-ops. Management failures normally print stderr prose even with
+`--json`; usage codes include 2 and legacy 64 exceptions for `capabilities`,
+`ready`, and `resolve`. See [JSON shapes](references/02_json_shapes.md) and
+[failure semantics](references/04_failure_semantics.md) before scripting recovery.
 
-Four named classes are worth handling specifically:
+## Observation and explicit-key API tasks
 
-| Reason | What it means | What to do |
-|---|---|---|
-| `oauth_mutation_busy` | another credential write is in flight (503, `Retry-After: 1`) | retry once after a second |
-| `catalog_busy` | a catalog gather is in flight (503, `Retry-After: 1`) | retry once after a second |
-| a config-mutation lock reason | a config write holds the lock | retry shortly |
-| a credential-conflict reason | the install is broken, not busy | run `ocx doctor`; retrying will not help |
+For request/injection follow, timeline exclusions and scoped usage, start with
+[observation recipes](references/03_recipes.md#25-follow-observed-windows-without-claiming-lossless-history).
+Use versioned log events to reconstruct observed windows; row JSONL cannot express
+removals. Neither stream guarantees lossless traffic history.
 
-The first two are transient by construction and the server tells you how long to wait. The last is
-the one to stop on: repeating it just produces the same error more times.
+Selected-key model/audio tasks are separate from management calls. They require
+explicit operator authorization for upstream calls/uploads and a private human
+terminal handoff for key input. Never collect the key in this agent session,
+argv or environment, and never substitute an admin/enrolled credential. Read
+[the selected-key and audio recipe](references/03_recipes.md#27-hand-off-a-selected-key-model-or-audio-check)
+before proposing one. Reports are observations, not key-scope/billing certificates.
 
 ## Consent: one thing you must not do
 
 **Do not star the repository on the user's behalf.** `ocx inspect star` reads the status, and that
-is the entire CLI surface for it. The starring POST requires a real dashboard session precisely so
-an agent cannot answer that question for its user — it spends *their* GitHub identity, which no
-flag can delegate. Do not route around it with `gh`, a direct HTTP call, or a minted session. If
+is the entire CLI surface for it. The starring POST requires a dashboard session, so an ordinary admin-token
+management call cannot perform it. That is not a barrier against a determined local
+agent; the consent rule still binds every mechanism because it spends *their* GitHub identity. Do not route around it with `gh`, a direct HTTP call, or a minted session. If
 starring would be useful, say so and let the user decide.
 
 The same boundary covers the session-gated `/api/codex-prompt` writes: read them with
 `ocx inspect codex-prompt`, and leave the writes to the dashboard.
+
+It also covers paid OpenAI Batch jobs, which spend the user's API credit. Prepare
+`ocx batch submit ... --dry-run` and read status or results, but leave the paid submit
+to the user's own terminal; the CLI refuses agent-driven submissions.
 
 ## Secret-bearing commands
 
@@ -102,6 +126,11 @@ human-operated terminal outside the agent session, configure and verify the
 replacement, and report only confirmation plus non-secret key/rotation IDs.
 Never ask for the plaintext key in chat or offer a pipe, redirection, or API
 workaround to perform the secret-returning step inside the agent session.
+
+`ocx hub invite` has the same boundary: text and JSON output expose a plaintext pairing
+grant or a command embedding it. Use the human-operated terminal handoff in
+[recipe 10](references/03_recipes.md#10-invite-one-more-machine-onto-a-hub); never ask for
+the grant or generated command in chat. Continue non-secret setup and verification normally.
 
 Configuration confirmation is not approval to revoke the existing credential.
 Identify the existing key ID and obtain separate explicit revocation approval
@@ -127,41 +156,74 @@ Report the count and bytes from that output and get explicit approval before add
 `--mode quarantine` (the default) can be undone with `storage trash restore`; `--mode permanent`
 cannot.
 
-## Remote hub: two things agents get wrong
+## Remote hub
 
-**Pairing is not hub setup.** Configuring a hub — providers, accounts, routing, keys — never
-needs a pairing code. `GET /opencodex-session` mints a session by itself for a loopback
-request, and for a `hub` reached over the trusted Tailscale ingress when the login is in
-`remoteGui.allowedTailscaleUsers`. A pairing grant is the fallback for a remote browser that
-neither position nor identity vouches for. The management API is a separate ladder again: an
-agent driving a hub uses the admin token and never pairs. When a human asks "do I have to pair
-to set this up?", the answer is no.
+Read `ocx status` on the hub and `ocx connect status --json` on the client before
+changing their configuration. Pairing is not required to configure the hub.
+The optional loopback companion serves inference only, never management calls.
+A human transfers the invite directly to the joining machine outside this session.
+Remote credential inputs remain stdin-only (`--pairing-code-stdin`,
+`--admin-token-stdin`), never literal argv or environment values.
 
-**`ocx disconnect` is only half of leaving a hub.** It restores local state and clears the
-connection, then tells you the hub key is still valid. Revoke it too: `ocx connect revoke
---admin-token-stdin` while still connected, or delete the key in the hub dashboard under
-Integrations → API Keys once the device is gone. Stopping after `disconnect` leaves a working
-credential behind.
+Disconnect restores local state but leaves the hub key valid. With explicit
+revocation authority, revoke while still connected, or have the operator revoke
+on the hub after disconnection. Do not work around ownership or partial-restore
+refusals. [Remote hub](references/05_remote_hub.md) covers the one-port setup,
+credential handoff, managed rotation and disconnection order.
 
-Credentials for these commands are stdin-only — `--pairing-code-stdin` and
-`--admin-token-stdin`. There is no argv or environment form, and that is deliberate.
+## JEV routing (combo `jev`)
 
-When `disconnect` refuses, do not route around it. Each refusal means the unwind cannot be
-proven safe: another process owns the token, no journal records the pre-connect state, a
-different client key owns the journal, or the restore was only partial.
+A `jev` combo lets TypeSafe JEV pick the target per request. `targets` is ordered fail-open and
+last-resort sequence, **not** a ranking: a wide `modelProfile` on one target attracts the traffic
+that profile describes, whatever its position.
 
-Details, including key rotation's two-step commit: `references/05_remote_hub.md`.
+```bash
+ocx combo show jev-auto --json                      # order, profiles, decision parameters
+ocx combo set jev-auto --targets-file - --json      # replace the target list
+ocx combo stats jev-auto --range 7d --json          # decisions, gates, attempts per target
+ocx combo test --combo jev-auto --json              # one live decision probe
+```
+
+Order the checklist before changing anything:
+
+1. **A target can be configured and never offered.** Two known causes: an id that the catalog spells
+   differently (`anthropic/claude-*` versus a combo's `anthropic-claude-*`), and an explicit
+   `reasoningEfforts` list that does not intersect the model's ladder. Compare `ocx models live --json`
+   with the combo, and confirm a real completion on the exact `provider/model` key the combo uses.
+2. **`picks` are decisions, not answers.** In `usage.jsonl`, `routeDecision.selected.reason` is
+   `combo-pick` for a fresh choice, `jev-session-pin` for a pinned session and `combo-tool-loop-pin`
+   for the rest of a tool loop. `attempts` longer than one means fallback happened.
+3. **The profile must agree with the order.** If a routine fallback moves to another target, the
+   primary target's profile must stop promising the old one; otherwise JEV follows the text.
+4. **`metered` is not `lastResort`.** `metered: true` makes the target require paid-call consent on
+   every send in this build; `lastResort: true` only defers it in the ladder. Decide both explicitly.
+5. **Readback is field-wise.** After `combo set`, the server writes defaults such as `metered: false`,
+   so compare order and profiles, not bytes.
+
+Parameter names and ranges come from `ocx capabilities --json` (`ocx combo set` row) or
+`ocx combo set --help`; do not infer a flag. Offline evaluation of a candidate list, Harness² scoring
+and profile authoring are covered by the separate `jev-model-profiles` skill.
 
 ## References
 
 | File | Use it for |
 |---|---|
-| `references/01_management_surface.md` | the full capability → route map (generated) |
-| `references/02_json_shapes.md` | response envelopes and error shapes |
-| `references/03_recipes.md` | copy-paste sequences for real tasks |
-| `references/04_failure_semantics.md` | exit codes, 503 classes, what to retry |
-| `references/05_remote_hub.md` | hub/client roles, when pairing is and is not needed, key rotation, disconnection |
+| [Management index](references/01_management_surface.md) | declared capabilities in eight task chapters, with routes, flags and mutation notes (generated) |
+| [JSON shapes](references/02_json_shapes.md) | response envelopes and error shapes |
+| [Recipes](references/03_recipes.md) | copy-paste sequences for real tasks |
+| [Failure semantics](references/04_failure_semantics.md) | exit codes, 503 classes, what to retry |
+| [Remote hub](references/05_remote_hub.md) | hub/client roles, when pairing is and is not needed, key rotation, disconnection |
+| [Codex pool login](references/05_codex_pool_login.md) | stuck Codex login on a remote hub, device-only grant, config paths, reading the running build |
+| [Routing history](references/06_routing_history.md) | why a request went to a given provider/model: `routing-history.sqlite` and `usage.jsonl` |
+| [Cache debug trace](references/07_cache_debug_trace.md) | whether prompt caching works through the proxy |
 
-`01_management_surface.md` is generated by `scripts/generate-ocx-skill-surface.ts` and a test fails
-if the committed copy drifts from the capability table. When it and the running binary disagree,
-believe `ocx capabilities --json`.
+The generated index routes to eight task chapters. Lab includes local reads,
+public evidence operations and explicit automation controls; it is not read-only.
+Read-oriented probes can contact providers, consume quota or refresh caches.
+Routing-profile writes use explicit file/revision workflows; discovered-model
+display-name edits use raw upstream IDs, distinct from custom-model editing. Browser presentation and
+session-only consent actions remain outside agent management authority.
+
+The index and chapters are generated by `scripts/generate-ocx-skill-surface.ts`.
+If metadata and execution disagree, check the installed CLI version and the live
+target before reporting unsupported behavior; do not infer a new flag.
